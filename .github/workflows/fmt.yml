@@ -1,0 +1,20 @@
+name: fmt
+on:
+  push:
+    branches: [main]
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format lib/feature/omr/omr_engine.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: formatted
+          path: lib/feature/omr/omr_engine.dart
